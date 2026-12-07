@@ -1,0 +1,32 @@
+"use strict";
+const greek = {
+"New Game":"Νέο παιχνίδι","Load Game":"Φόρτωση παιχνιδιού","Settings":"Ρυθμίσεις","Back":"Πίσω","Weakness":"Αδυναμία","Hook":"Χτύπημα προς τα αριστερά (hook)","Slice":"Χτύπημα προς τα δεξιά (slice)","Short distance":"Μικρή απόσταση","Bunker shots":"Χτυπήματα από άμμο","Putting":"Χτυπήματα στο green","Tee Off":"Έναρξη γύρου","Sound Effects":"Ηχητικά εφέ","Menu Music":"Μουσική μενού","Donate":"Δωρεά","Credits":"Συντελεστές","Club":"Μπαστούνι","Power":"Δύναμη","Aim":"Στόχευση","Swing":"Χτύπημα","Next Hole":"Επόμενη οπή","Scorecard":"Κάρτα σκορ","Menu":"Μενού","Hole":"Οπή","Par":"Par","Strokes":"Χτυπήματα","Back to Round":"Επιστροφή στον γύρο","Handicap":"Χάντικαπ","How to Play":"Οδηγίες παιχνιδιού","Language":"Γλώσσα","Inspired by":"Εμπνευσμένο από το","from":"του","original-credit":"Ο Steve North διασκεύασε το αρχικό παιχνίδι, του οποίου ο δημιουργός είναι άγνωστος.",
+"Objective":"Στόχος","Start a round":"Έναρξη γύρου","Take a shot":"Εκτέλεση χτυπήματος","Clubs and distance":"Μπαστούνια και απόσταση","Hazards and putting":"Εμπόδια και green","Progress and saving":"Πρόοδος και αποθήκευση",
+"help-0":"Ολοκλήρωσε και τις 18 οπές με όσο το δυνατόν λιγότερα χτυπήματα. Το par είναι ο αριθμός-στόχος για κάθε οπή. Η κάρτα σκορ συγκρίνει τις ολοκληρωμένες οπές με το συνολικό par τους. E σημαίνει ισοπαλία με το par.",
+"help-0-en":"Complete all 18 holes in as few strokes as possible. Par is the target number of strokes for each hole; the scorecard compares completed holes against their total par. E means even par.",
+"help-1":"Επίλεξε νέο παιχνίδι, χάντικαπ από 0 έως 30 και μία αδυναμία. Στο συγκεκριμένο παιχνίδι το υψηλότερο χάντικαπ μειώνει την τυχαία απόκλιση και αυξάνει την ανοχή κοντά στην οπή. Το hook και το slice στρέφουν τα χτυπήματα αριστερά και δεξιά αντίστοιχα. Η μικρή απόσταση μειώνει την εμβέλεια, ενώ οι αδυναμίες στην άμμο και στο green επηρεάζουν τα αντίστοιχα χτυπήματα.",
+"help-1-en":"Choose New Game, a handicap from 0 to 30, and a weakness. In this game a higher handicap reduces random shot error and increases the tolerance near the cup. Hook and slice curve shots left and right; short distance reduces carry; bunker and putting weaknesses affect those shots.",
+"help-2":"Επίλεξε μπαστούνι, ρύθμισε τη δύναμη (1–100%) και τη στόχευση (−55° έως +55°) και πάτησε Χτύπημα. Οι 0° δείχνουν προς τη σημαία, οι αρνητικές γωνίες αριστερά και οι θετικές δεξιά. Η διακεκομμένη γραμμή δείχνει την προβλεπόμενη πορεία χωρίς την τυχαία απόκλιση. Το παιχνίδι προτείνει μπαστούνι και μηδενίζει τη στόχευση μετά από κάθε χτύπημα.",
+"help-2-en":"Select a club, set power (1–100%) and aim (−55° to +55°), then press Swing. Zero aim points toward the pin; negative angles aim left and positive angles right. The dotted line previews the intended shot, not its random variation. The game recommends a club and resets aim after each shot.",
+"help-3":"Ονομαστική εμβέλεια με πλήρη δύναμη σε γιάρδες: Driver 250, ξύλο 3: 210, σίδερο 5: 165, σίδερο 9: 120, Pitching Wedge 85, Sand Wedge 60, Putter 18. Το έδαφος και η απόκλιση επηρεάζουν την πραγματική απόσταση.",
+"help-3-en":"Nominal full-power ranges in yards: Driver 250, 3 Wood 210, 5 Iron 165, 9 Iron 120, Pitching Wedge 85, Sand Wedge 60, Putter 18. Terrain and shot variation affect actual distance.",
+"help-4":"Το ψηλό γρασίδι και τα δέντρα μειώνουν την εμβέλεια. Χρησιμοποίησε Sand Wedge στην άμμο. Το νερό και η έξοδος από τα όρια προσθέτουν ένα χτύπημα ποινής και η μπάλα μένει στην προηγούμενη θέση. Όταν μετά από χτύπημα βρεθείς εντός 17 γιαρδών, εμφανίζεται το green και το Putter· η απόσταση εμφανίζεται σε πόδια (1 γιάρδα = 3 πόδια). Το όριο είναι 15 χτυπήματα ανά οπή.",
+"help-4-en":"Rough and trees reduce carry. Use a Sand Wedge in bunkers. Water and out of bounds add one penalty stroke and leave the ball at its previous position. Within 17 yards after a shot, the green view and Putter become available; distance is shown in feet (1 yard = 3 feet). Each hole has a 15-stroke limit.",
+"help-5":"Επίλεξε Επόμενη οπή μετά την ολοκλήρωση μιας οπής. Δες την κάρτα σκορ οποιαδήποτε στιγμή. Η πρόοδος αποθηκεύεται αυτόματα στον browser κατά την έναρξη, μετά από χτύπημα ή κατά τη μετάβαση στην επόμενη οπή. Η φόρτωση συνεχίζει τον αποθηκευμένο γύρο. Για αντικατάσταση ενός ημιτελούς γύρου απαιτείται επιβεβαίωση.",
+"help-5-en":"Select Next Hole after completing a hole. View the Scorecard at any time. Progress is saved automatically in this browser after starting a round, taking a shot, or advancing. Load Game resumes the saved round. Starting another unfinished round requires confirmation to replace it.",
+"Driver":"Driver (οδηγός)","3 Wood":"Ξύλο 3","5 Iron":"Σίδερο 5","9 Iron":"Σίδερο 9","Pitching Wedge":"Pitching Wedge","Sand Wedge":"Sand Wedge","Putter":"Putter","Hole complete":"Οπή ολοκληρώθηκε","Stroke":"Χτύπημα","to pin":"έως τη σημαία","yds":"γιάρδες","ft":"πόδια","Putt":"Χτύπημα στο green","Round Complete":"Ο γύρος ολοκληρώθηκε","Main Menu":"Κεντρικό μενού","strokes":"χτυπήματα","stroke":"χτύπημα","Replace your saved round?":"Να αντικατασταθεί ο αποθηκευμένος γύρος;","Browser storage is unavailable. Progress will last until this tab closes.":"Η αποθήκευση του browser δεν είναι διαθέσιμη. Η πρόοδος διατηρείται μέχρι να κλείσει η καρτέλα.","Choose a club and swing.":"Επίλεξε μπαστούνι και χτύπησε.","Hole in one!":"Οπή με ένα χτύπημα!","Holed it!":"Η μπάλα μπήκε στην οπή!","Stroke limit reached":"Συμπληρώθηκε το όριο χτυπημάτων","Fairway":"Κεντρικός διάδρομος","Rough":"Ψηλό γρασίδι","Trees":"Δέντρα","Adjacent fairway":"Γειτονικός διάδρομος","Bunker":"Παγίδα άμμου","Water":"Νερό","Out of bounds":"Εκτός ορίων","One penalty stroke":"Ένα χτύπημα ποινής","On the green":"Στο green","yds left":"γιάρδες απομένουν"
+};
+let language = "en-US";
+const t = key => language === "el" ? (greek[key] ?? key) : key === "original-credit" ? "Steve North adapted the original game, whose author is unknown." : key;
+function translateMessage(message) {
+  if (language !== "el") return message;
+  return message.split(" · ").map(part => {
+    if (greek[part]) return greek[part];
+    return part.replace(/^(\d+) (strokes?|ft|yds left)$/, (_, n, unit) => n + " " + t(unit));
+  }).join(" · ");
+}
+function applyLanguage() {
+  document.documentElement.lang = language;
+  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll("[data-help]")) el.textContent = greek[el.dataset.help + (language === "el" ? "" : "-en")];
+}
