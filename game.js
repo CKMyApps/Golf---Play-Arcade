@@ -10,7 +10,7 @@ for (const effect of Object.values(effects)) effect.volume = .55;
 
 function storageIssue() {
   $("storage-note").hidden = false;
-  $("storage-note").textContent = "Browser storage is unavailable. Progress will last until this tab closes.";
+  $("storage-note").textContent = t("Browser storage is unavailable. Progress will last until this tab closes.");
 }
 function read(key) {
   try { return JSON.parse(localStorage.getItem(key)); }
@@ -24,6 +24,10 @@ function save(key, data) {
   catch (_) { storageIssue(); }
 }
 const prefs = read(settingsKey);
+language = prefs?.language === "el" ? "el" : "en-US";
+if ($("language")) $("language").value = language;
+applyLanguage();
+if (!$("storage-note").hidden) storageIssue();
 $("sounds").checked = prefs?.sounds !== false;
 $("music").checked = prefs?.music !== false;
 let round = read(saveKey);
@@ -32,16 +36,19 @@ let screen = "menu";
 let interacted = false;
 
 function syncMusic() {
-  const inMenu = ["menu", "setup", "settings"].includes(screen);
+  const inMenu = ["menu", "setup", "settings", "help"].includes(screen);
   if (interacted && $("music").checked && inMenu && !document.hidden) {
     menuMusic.play().catch(() => {});
   } else {
     menuMusic.pause();
   }
 }
-for (const id of ["sounds", "music"]) {
-  $(id).addEventListener("change", () => {
-    save(settingsKey, {sounds: $("sounds").checked, music: $("music").checked});
+for (const id of ["sounds", "music", "language"]) {
+  $(id)?.addEventListener("change", () => {
+    language = $("language")?.value ?? language;
+    applyLanguage();
+    if (!$("storage-note").hidden) storageIssue();
+    save(settingsKey, {language, sounds: $("sounds").checked, music: $("music").checked});
     syncMusic();
   });
 }
@@ -71,7 +78,7 @@ $("load").onclick = () => {
 $("handicap").oninput = () => { $("handicap-value").value = $("handicap").value; };
 $("setup-form").onsubmit = event => {
   event.preventDefault();
-  if (round && !Golf.finished(round) && !window.confirm("Replace your saved round?")) return;
+  if (round && !Golf.finished(round) && !window.confirm(t("Replace your saved round?"))) return;
   round = Golf.fresh(Number($("handicap").value), $("weakness").value);
   save(saveKey, round);
   setShot();
@@ -81,7 +88,7 @@ $("setup-form").onsubmit = event => {
 function setShot() {
   const green = Golf.onGreen(round);
   const choices = green ? ["Putter"] : Object.keys(Golf.clubs).slice(0, -1);
-  $("club").replaceChildren(...choices.map(name => new Option(name)));
+  $("club").replaceChildren(...choices.map(name => new Option(t(name), name)));
   $("club").value = Golf.recommended(round);
   $("aim").value = 0;
   $("power").value = round.strokes === 0 ? 75
@@ -115,15 +122,15 @@ $("score-back").onclick = () => show(Golf.finished(round) ? "menu" : "play");
 function renderPlay() {
   const number = round.scores.length + (round.pending ? 0 : 1);
   const shown = Golf.holes[number - 1];
-  $("hole-title").textContent = "Hole " + String(number).padStart(2, "0")
-    + " · Par " + shown.par + " · " + shown.yards + " yds";
-  $("shot-status").textContent = round.pending ? "Hole complete" : "Stroke " + (round.strokes + 1)
-    + " · " + (Golf.onGreen(round) ? Math.round(Golf.distance(round) * 3) + " ft"
-      : Math.round(Golf.distance(round)) + " yds") + " to pin";
-  $("message").textContent = round.message;
+  $("hole-title").textContent = t("Hole") + " " + String(number).padStart(2, "0")
+    + " · Par " + shown.par + " · " + shown.yards + " " + t("yds");
+  $("shot-status").textContent = round.pending ? t("Hole complete") : t("Stroke") + " " + (round.strokes + 1)
+    + " · " + (Golf.onGreen(round) ? Math.round(Golf.distance(round) * 3) + " " + t("ft")
+      : Math.round(Golf.distance(round)) + " " + t("yds")) + " " + t("to pin");
+  $("message").textContent = translateMessage(round.message);
   $("shot-controls").hidden = round.pending;
   $("next").hidden = !round.pending;
-  $("swing").textContent = Golf.onGreen(round) ? "Putt" : "Swing";
+  $("swing").textContent = Golf.onGreen(round) ? t("Putt") : t("Swing");
   updateControls();
 }
 
@@ -137,9 +144,9 @@ function renderScore() {
   const total = Golf.totals(round);
   const difference = total.strokes - total.par;
   const relative = difference === 0 ? "E" : difference > 0 ? "+" + difference : difference;
-  $("score-title").textContent = Golf.finished(round) ? "Round Complete" : "Scorecard";
-  $("round-score").textContent = total.strokes + " strokes · " + relative;
-  $("score-back").textContent = Golf.finished(round) ? "Main Menu" : "Back to Round";
+  $("score-title").textContent = Golf.finished(round) ? t("Round Complete") : t("Scorecard");
+  $("round-score").textContent = total.strokes + " " + t("strokes") + " · " + relative;
+  $("score-back").textContent = Golf.finished(round) ? t("Main Menu") : t("Back to Round");
   $("scores").replaceChildren(...Golf.holes.map((hole, index) => {
     const row = document.createElement("tr");
     for (const value of [index + 1, hole.par, round.scores[index] ?? "–"]) row.insertCell().textContent = value;
