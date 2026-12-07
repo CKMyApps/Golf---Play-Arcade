@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,43 +10,48 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./golf-apple-touch-icon-v3.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./round.js"></script>
-  <script defer src="./game.js"></script>
+  <script defer src="./i18n.js?v=020"></script>
+  <script defer src="./game.js?v=020"></script>
 </head>
 <body>
   <main class="shell">
     <section id="menu" class="panel layout">
       <div class="menu-content">
         <h1 tabindex="-1">GOLF</h1>
-        <button class="primary" data-screen="setup">New Game</button>
-        <button id="load" disabled>Load Game</button>
-        <button data-screen="settings">Settings</button>
+        <button class="primary" data-screen="setup"><span data-i18n="New Game">New Game</span></button>
+        <button id="load" disabled><span data-i18n="Load Game">Load Game</span></button>
+        <button data-screen="help"><span data-i18n="How to Play">How to Play</span></button>
+        <button data-screen="settings"><span data-i18n="Settings">Settings</span></button>
         <small>CK MY APPS</small>
       </div>
       <div class="menu-course" aria-hidden="true"><span>⚑</span><i></i><b>●</b></div>
     </section>
     <section id="setup" class="panel compact" hidden>
-      <h2 tabindex="-1">New Game</h2>
+      <h2 tabindex="-1"><span data-i18n="New Game">New Game</span></h2>
       <form id="setup-form">
-        <label for="handicap">Handicap <output id="handicap-value" for="handicap">15</output></label>
+        <label for="handicap"><span data-i18n="Handicap">Handicap</span> <output id="handicap-value" for="handicap">15</output></label>
         <input id="handicap" type="range" min="0" max="30" value="15">
-        <label for="weakness">Weakness</label>
+        <label for="weakness"><span data-i18n="Weakness">Weakness</span></label>
         <select id="weakness">
-          <option value="hook">Hook</option><option value="slice" selected>Slice</option>
-          <option value="distance">Short distance</option><option value="bunker">Bunker shots</option>
-          <option value="putting">Putting</option>
+          <option value="hook" data-i18n="Hook">Hook</option><option value="slice" selected data-i18n="Slice">Slice</option>
+          <option value="distance" data-i18n="Short distance">Short distance</option><option value="bunker" data-i18n="Bunker shots">Bunker shots</option>
+          <option value="putting" data-i18n="Putting">Putting</option>
         </select>
-        <button class="primary" type="submit">Tee Off</button>
+        <button class="primary" type="submit"><span data-i18n="Tee Off">Tee Off</span></button>
       </form>
-      <button data-screen="menu">Back</button>
+      <button data-screen="menu"><span data-i18n="Back">Back</span></button>
     </section>
     <section id="settings" class="panel compact" hidden>
-      <h2 tabindex="-1">Settings</h2>
-      <label class="switch" for="sounds">Sound Effects<input id="sounds" type="checkbox"></label>
-      <label class="switch" for="music">Menu Music<input id="music" type="checkbox"></label>
-      <a class="button" href="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA" target="_blank" rel="noopener noreferrer">Donate</a>
-      <div class="credits"><h3>Credits</h3><p>Created by Christos A. Kazantzoglou</p><p><a href="https://ckmyapps.substack.com/" target="_blank" rel="noopener noreferrer">CK My Apps</a></p><p>Inspired by <cite>Golf</cite> from <cite>Creative Computing</cite>. Steve North adapted the original game, whose author is unknown.</p></div>
-      <button data-screen="menu">Back</button>
+      <h2 tabindex="-1"><span data-i18n="Settings">Settings</span></h2>
+      <label for="language"><span data-i18n="Language">Language</span></label>
+      <select id="language"><option value="en-US">English (US)</option><option value="el">Ελληνικά</option></select>
+      <label class="switch" for="sounds"><span data-i18n="Sound Effects">Sound Effects</span><input id="sounds" type="checkbox"></label>
+      <label class="switch" for="music"><span data-i18n="Menu Music">Menu Music</span><input id="music" type="checkbox"></label>
+      <a class="button" href="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA" target="_blank" rel="noopener noreferrer"><span data-i18n="Donate">Donate</span></a>
+      <div class="credits"><h3><span data-i18n="Credits">Credits</span></h3><p>Created by Christos A. Kazantzoglou</p><p><a href="https://ckmyapps.substack.com/" target="_blank" rel="noopener noreferrer">CK My Apps</a></p><p><span data-i18n="Inspired by">Inspired by</span> <cite>Golf</cite> <span data-i18n="from">from</span> <cite>Creative Computing</cite>. <span data-i18n="original-credit">Steve North adapted the original game, whose author is unknown.</span></p></div>
+      <button data-screen="menu"><span data-i18n="Back">Back</span></button>
     </section>
+    <section id="help" class="panel compact" hidden><h2 tabindex="-1"><span data-i18n="How to Play">How to Play</span></h2><h3><span data-i18n="Objective">Objective</span></h3><p data-help="help-0"></p><h3><span data-i18n="Start a round">Start a round</span></h3><p data-help="help-1"></p><h3><span data-i18n="Take a shot">Take a shot</span></h3><p data-help="help-2"></p><h3><span data-i18n="Clubs and distance">Clubs and distance</span></h3><p data-help="help-3"></p><h3><span data-i18n="Hazards and putting">Hazards and putting</span></h3><p data-help="help-4"></p><h3><span data-i18n="Progress and saving">Progress and saving</span></h3><p data-help="help-5"></p><button data-screen="menu"><span data-i18n="Back">Back</span></button></section>
     <section id="play" class="panel play" hidden>
       <div class="game-heading">
         <h2 id="hole-title" tabindex="-1"></h2>
@@ -56,20 +61,20 @@
       <p id="message" aria-live="polite"></p>
       <div id="shot-controls">
         <div class="controls">
-          <label>Club<select id="club"></select></label>
-          <label for="power">Power <output id="power-value" for="power"></output><input id="power" type="range" min="1" max="100" value="75"></label>
-          <label for="aim">Aim <output id="aim-value" for="aim"></output><input id="aim" type="range" min="-55" max="55" value="0"></label>
+          <label><span data-i18n="Club">Club</span><select id="club"></select></label>
+          <label for="power"><span data-i18n="Power">Power</span> <output id="power-value" for="power"></output><input id="power" type="range" min="1" max="100" value="75"></label>
+          <label for="aim"><span data-i18n="Aim">Aim</span> <output id="aim-value" for="aim"></output><input id="aim" type="range" min="-55" max="55" value="0"></label>
         </div>
-        <button id="swing" class="primary">Swing</button>
+        <button id="swing" class="primary"><span data-i18n="Swing">Swing</span></button>
       </div>
-      <button id="next" class="primary" hidden>Next Hole</button>
-      <div class="nav"><button data-screen="scorecard">Scorecard</button><button data-screen="menu">Menu</button></div>
+      <button id="next" class="primary" hidden><span data-i18n="Next Hole">Next Hole</span></button>
+      <div class="nav"><button data-screen="scorecard"><span data-i18n="Scorecard">Scorecard</span></button><button data-screen="menu"><span data-i18n="Menu">Menu</span></button></div>
     </section>
     <section id="scorecard" class="panel compact" hidden>
-      <h2 id="score-title" tabindex="-1">Scorecard</h2>
+      <h2 id="score-title" tabindex="-1"><span data-i18n="Scorecard">Scorecard</span></h2>
       <p id="round-score"></p>
-      <table><thead><tr><th scope="col">Hole</th><th scope="col">Par</th><th scope="col">Strokes</th></tr></thead><tbody id="scores"></tbody></table>
-      <button id="score-back" class="primary">Back to Round</button>
+      <table><thead><tr><th scope="col"><span data-i18n="Hole">Hole</span></th><th scope="col"><span data-i18n="Par">Par</span></th><th scope="col"><span data-i18n="Strokes">Strokes</span></th></tr></thead><tbody id="scores"></tbody></table>
+      <button id="score-back" class="primary"><span data-i18n="Back to Round">Back to Round</span></button>
     </section>
     <p id="storage-note" role="status" hidden></p>
   </main>
