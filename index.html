@@ -2,6 +2,54 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
+<script>
+/* CK My Apps — one optional prompt per page launch. */
+(() => {
+  const navigation = performance.getEntriesByType?.('navigation')[0]?.type;
+  if (navigation === 'reload' || navigation === 'back_forward') return;
+  const host = document.createElement('div');
+  const root = host.attachShadow({mode:'open'});
+  const modal = document.createElement('dialog');
+  if (!modal.showModal) return;
+  root.append(modal);
+  const guard = event => {
+    if (modal.open) event.stopImmediatePropagation();
+  };
+  const keys = ['keydown','keyup','keypress'];
+  document.addEventListener('DOMContentLoaded', () => {
+    const lang = (document.documentElement.lang || navigator.language).slice(0,2);
+    const [title, copy, donate, skip] = ({
+      el: ['Στήριξε την CK My Apps','Αν θέλεις, μπορείς να στηρίξεις τη δημιουργία νέων εφαρμογών με μια προαιρετική δωρεά.','Δωρεά μέσω PayPal ↗','Παράλειψη'],
+      zh: ['支持 CK My Apps','你可以自愿捐款，支持我们开发更多应用。','通过 PayPal 捐款 ↗','跳过'],
+      ru: ['Поддержите CK My Apps','Вы можете поддержать разработку новых приложений добровольным пожертвованием.','Поддержать через PayPal ↗','Пропустить']
+    })[lang] || ['Support CK My Apps','A voluntary donation helps me build more apps and games. You can skip this and continue for free.','Donate via PayPal ↗','Skip'];
+    modal.setAttribute('aria-labelledby','ck-title');
+    modal.setAttribute('aria-describedby','ck-copy');
+    modal.innerHTML = `<style>
+      dialog{box-sizing:border-box;width:min(360px,92vw);max-height:90vh;max-height:90dvh;overflow:auto;padding:clamp(16px,5vw,26px);border:1px solid #425472;border-radius:20px;background:#101b30;color:#fff;text-align:center;font:16px/1.45 system-ui,sans-serif;box-shadow:0 18px 70px #0006}
+      dialog::backdrop{background:#040915bb;backdrop-filter:blur(5px)}
+      h2{font-size:21px;line-height:1.25;margin:0}p{margin:12px 0 20px;color:#d2dceb}
+      a,button{box-sizing:border-box;display:block;width:100%;text-decoration:none;cursor:pointer;font:600 16px/1.4 system-ui,sans-serif;padding:12px 6px;border:0;border-radius:12px;color:#102048;background:#ffd15b}
+      button{margin-top:10px;background:#253753;color:white}
+      :focus-visible{outline:2px solid #80ccff;outline-offset:3px}
+    </style><h2 id="ck-title">${title}</h2><p id="ck-copy">${copy}</p>
+    <a href="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA" target="_blank" rel="noopener noreferrer">${donate}</a>
+    <button type="button" autofocus>${skip}</button>`;
+    modal.addEventListener('click', event => {
+      event.stopPropagation();
+      if (event.target.closest('a,button')) modal.close();
+    });
+    modal.onclose = () => {
+      keys.forEach(key => window.removeEventListener(key,guard,true));
+      host.remove();
+    };
+    document.body.append(host);
+    modal.showModal();
+    keys.forEach(key => window.addEventListener(key,guard,true));
+  }, {once:true});
+})();
+</script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050e1e">
   <meta name="description" content="Play an 18-hole retro golf round from CK My Apps.">
